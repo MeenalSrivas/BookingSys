@@ -48,7 +48,7 @@ export const getMyBookings = async (req, res) => {
 };
 
  export const getAllBookings = async (req, res) => {
-  const bookings = await Booking.find().populate('patientId', 'name email');
+  const bookings = await Booking.find().sort({ createdAt: -1 }).populate('patientId', 'name email');
   res.json(bookings);
 };
 

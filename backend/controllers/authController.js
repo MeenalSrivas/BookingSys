@@ -15,7 +15,7 @@ export const register = async (req, res) => {
 };
 
 export const login = async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password, role } = req.body;
   const user = await User.findOne({ email });
   if (!user) return res.status(401).json({
       error: {
@@ -23,6 +23,12 @@ export const login = async (req, res) => {
         message: "Incorrect email or password.",
       },
     });
+
+  if (user.role !== role) {
+    return res.status(403).json({
+      error: { code: 'ROLE_MISMATCH', message: `You're not registered as a ${role}` },
+    });
+  }
 
   const isMatch = await bcrypt.compare(password, user.password);
   if (!isMatch) return res.status(400).json({ message: 'Invalid credentials' });
