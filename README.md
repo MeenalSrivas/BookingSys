@@ -15,7 +15,7 @@ Hosting: Backend on Render (free), Frontend on Vercel (free)
 Trade-offs: Simple “git → deploy” flow; free tiers can cold-start and add latency
 
 
-**Features (quick)**
+**Features**
 
 Register/Login as patient or admin (radio select)
 
